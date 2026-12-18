@@ -65,7 +65,8 @@ def solve(data):
     results=[None]*len(vals)
     hard=[]
     for i,v in enumerate(vals):
-        if v==1:
+        # 0 and 1 have no prime factors; keep them out of the rho path
+        if v<2:
             results[i]=[]
         elif is_prime(v):
             results[i]=[v]
